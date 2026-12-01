@@ -3,8 +3,8 @@ export const FERRETS = {
   sardi: {
     id: 'sardi', name: 'Sardi', coat: 'Blanco', style: 'Rápido',
     desc: 'Corre como un rayo, pero se cansa antes.',
-    walk: 74, run: 122, sneak: 38, energy: 70, noise: 1.0, slots: 1, carryPenalty: 1.0,
-    stats: { speed: 5, stealth: 3, strength: 2, energy: 2 },
+    walk: 74, run: 122, sneak: 38, energy: 85, noise: 1.0, slots: 1, carryPenalty: 1.0,
+    stats: { speed: 5, stealth: 3, strength: 2, energy: 3 },
   },
   pepis: {
     id: 'pepis', name: 'Pepis', coat: 'Sable marrón', style: 'Sigiloso',

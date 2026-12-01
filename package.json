@@ -1,6 +1,6 @@
 {
   "name": "huron-ladron",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "description": "Hurón Ladrón: juego 2D de sigilo con hurones (primera versión jugable)",
   "type": "module",
