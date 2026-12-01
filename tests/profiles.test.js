@@ -4,7 +4,7 @@ import { OPTIONS, defaultChoices, lookFrom, styleFrom, coatName } from '../src/d
 import { styleStats, STYLE_ORDER, FERRETS } from '../src/data/ferrets.js';
 import { World } from '../src/sim/world.js';
 import { LEVELS } from '../src/data/levels/index.js';
-import { ferretSheets, LOOKS } from '../src/gfx/ferret.js';
+import { ferretSheets, ferretPalette, LOOKS } from '../src/gfx/ferret.js';
 
 test('los estilos copian a los hurones originales', () => {
   assert.equal(styleStats('rapido').run, FERRETS.sardi.run);
@@ -21,9 +21,10 @@ test('cada combinación del editor produce una apariencia válida', () => {
   for (const o of OPTIONS) {
     for (let i = 0; i < o.choices.length; i++) {
       const look = lookFrom({ ...c, [o.key]: i });
-      for (const k of ['body', 'legs', 'tail', 'mask', 'muzzle', 'eyes', 'nose', 'outline']) {
+      for (const k of ['body', 'legs', 'tail', 'mask', 'muzzle', 'eyes', 'nose']) {
         assert.match(look[k], /^#[0-9a-f]{6}$/i, `${o.key}=${i}: ${k}`);
       }
+      for (const [k, v] of Object.entries(ferretPalette(look))) assert.match(v, /^#[0-9a-f]{6}$/i, `paleta ${k}`);
     }
   }
   assert.equal(coatName({ ...c, fur: 1 }).endsWith('peludo'), true);
