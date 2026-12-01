@@ -33,9 +33,9 @@ export class Editor extends Phaser.Scene {
 
     // Vista previa grande que alterna galope, sigilo, reposo y de pie.
     panel(this, 8, 26, 132, 150, { fill: 0x2a3050 });
-    this.add.rectangle(11, 120, 126, 53, 0x6e4a2c).setOrigin(0);
-    this.preview = this.add.sprite(74, 118, `fer_${PREVIEW}_side`).setOrigin(0.5, 33 / 36);
-    this.previewDown = this.add.sprite(74, 166, `fer_${PREVIEW}_down`).setOrigin(0.5, 0.9);
+    this.add.rectangle(11, 130, 126, 43, 0x6e4a2c).setOrigin(0);
+    this.preview = this.add.sprite(74, 130, `fer_${PREVIEW}_side`).setOrigin(0.5, 33 / 36);
+    this.previewDown = this.add.sprite(74, 171, `fer_${PREVIEW}_down`).setOrigin(0.5, 0.9);
     this.nameTxt = text(this, 74, 32, '', { color: UI.gold, align: 'center' });
     this.statsG = this.add.graphics();
     this.styleTxt = text(this, 74, 44, '', { color: UI.orange, align: 'center' });
@@ -122,13 +122,13 @@ export class Editor extends Phaser.Scene {
     this.styleTxt.setText(st.style);
     this.statsG.clear();
     STAT_LABELS.forEach(([k], j) => {
-      const y = 58 + j * 11;
+      const y = 56 + j * 9;
       for (let n = 0; n < 5; n++) {
         this.statsG.fillStyle(0x000000, 1).fillRect(46 + n * 10, y, 9, 4);
         this.statsG.fillStyle(n < st.stats[k] ? UI.green : 0x404058, 1).fillRect(47 + n * 10, y + 1, 7, 2);
       }
     });
-    if (!this.statLabels) this.statLabels = STAT_LABELS.map(([, l], j) => text(this, 18, 56 + j * 11, l, { color: UI.gray }));
+    if (!this.statLabels) this.statLabels = STAT_LABELS.map(([, l], j) => text(this, 18, 54 + j * 9, l, { color: UI.gray }));
     this.rows.forEach((r, i) => {
       const v = r.key === 'name' ? this.name : r.choices[this.choices[r.key]][0];
       this.rowTxt[i].value.setText(v);

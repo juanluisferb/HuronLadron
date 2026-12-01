@@ -2,6 +2,7 @@
 // patas articuladas, cola y cabeza con hocico claro y orejas rosas. Estilo inspirado en el galope
 // de un hurón real: el lomo se encoge y se estira en cada zancada.
 import { Pix, ramp, mix, lighten, darken } from './pix.js';
+import { hash } from './hd.js';
 
 export const SIDE_W = 56;
 export const SIDE_H = 36;
@@ -65,8 +66,8 @@ function sideFrame(k, pal, look, tailPhase) {
   const [sx, sy] = k.sh;
   const R = 5 + big;
   // Cola: sale de la cadera hacia atrás, casi rozando el suelo, con un leve vaivén.
-  const tailEnd = { x: hx - 15, y: BASE - 4 + Math.round(Math.sin(tailPhase) * 1.5) };
-  p.curve({ x: hx, y: hy }, { x: hx - 8, y: hy + 1 }, tailEnd, (t) => 2.8 + big * 0.6 - t * 1.9, 't',
+  const tailEnd = { x: Math.max(1, hx - 17), y: BASE - 2 + Math.round(Math.sin(tailPhase) * 1.5) };
+  p.curve({ x: hx, y: hy }, { x: hx - 9, y: hy + 2 }, tailEnd, (t) => 2.9 + big * 0.6 - t * 2.2, 't',
     (dx, dy) => (dy > 0.3 ? 'T' : 't'));
 
   // Patas lejanas (más oscuras), detrás del cuerpo.
@@ -89,26 +90,17 @@ function sideFrame(k, pal, look, tailPhase) {
   p.curve({ x: hx, y: hy }, ctrl, { x: sx, y: sy }, (t) => R + Math.sin(Math.PI * t) * 0.8, 'b',
     (dx, dy) => (dy < -0.55 ? 'h' : dy > 0.45 ? 'B' : 'b'));
 
-  // Cuello y cabeza.
-  const hdx = sx + 8;
+  // Cuello y cabeza: cabeza redondeada y casi sin hocico (como un hurón de verdad), mirando un
+  // poco hacia el espectador: dos orejas, frente clara, antifaz con los dos ojos y nariz rosa delante.
+  const hdx = sx + 6;
   const hdy = sy - 4 + k.head;
-  p.line(sx, sy, hdx - 2, hdy + 1, R - 0.5, 'b');
-  p.ellipse(hdx, hdy, 5.6 + big * 0.4, 4.4 + big * 0.3, null, (x, y, dx, dy) => (dy < -0.5 ? 'h' : dy > 0.55 ? 'B' : 'b'));
-  // Antifaz, hocico claro, nariz, ojo y oreja.
-  p.ellipse(hdx + 1, hdy - 0.6, 3.4, 1.7, 'm');
-  p.ellipse(hdx + 5.5, hdy + 1.4, 4, 2.6, null, (x, y, dx, dy) => (dy > 0.5 ? 'L' : 'l'));
-  p.rect(Math.round(hdx + 9), Math.round(hdy), 2, 2, 'n');
-  p.rect(Math.round(hdx + 1), Math.round(hdy - 2), 2, 2, 'e');
-  p.set(Math.round(hdx + 2), Math.round(hdy - 2), 'w');
-  const ex = Math.round(hdx - 3);
-  const ey = Math.round(hdy - 5);
-  p.disc(ex + 0.5, ey + 0.5, 2.2, 'b');
-  p.rect(ex, ey, 1, 2, 'r');
-  if (k.look) p.set(Math.round(hdx + 1), Math.round(hdy - 1), 'e');
+  p.line(sx, sy, hdx - 1, hdy + 1, R - 0.3, 'b');
+  head(p, hdx, hdy, big, k.look);
 
   // Patas cercanas.
   leg(sx - 1, legY(sy), k.ff, 'p', false);
   leg(hx + 1, legY(hy), k.bf, 'p', true);
+  mottle(p);
 
   if (look.fluffy) {
     p.outline('o');
@@ -122,24 +114,48 @@ function sideFrame(k, pal, look, tailPhase) {
 function standFrame(pal, look) {
   const p = new Pix(SIDE_W, SIDE_H);
   const big = look.size ? 1.2 : 0;
-  p.curve({ x: 24, y: 30 }, { x: 16, y: 33 }, { x: 10, y: 33 }, (t) => 2.6 - t * 1.6, 't');
+  p.curve({ x: 24, y: 30 }, { x: 16, y: 33 }, { x: 9, y: 33 }, (t) => 2.8 - t * 1.8, 't');
   p.line(25, 26, 23, BASE - 1, 2, 'q', 1.7);
-  p.curve({ x: 26, y: 29 }, { x: 24, y: 19 }, { x: 28, y: 11 }, (t) => 5 + big - t * 0.8, 'b',
+  p.curve({ x: 26, y: 29 }, { x: 24, y: 20 }, { x: 28, y: 13 }, (t) => 5 + big - t * 0.8, 'b',
     (dx) => (dx < -0.5 ? 'h' : dx > 0.5 ? 'B' : 'b'));
   p.line(28, 28, 29, BASE - 1, 2, 'p', 1.7);
   p.rect(28, BASE - 2, 4, 2, 'q');
-  p.line(30, 15, 33, 19, 1.6, 'p', 1.4);
-  p.ellipse(30, 8, 5.2 + big * 0.4, 4.3, null, (x, y, dx, dy) => (dy < -0.5 ? 'h' : 'b'));
-  p.ellipse(31, 7.5, 3.4, 1.6, 'm');
-  p.ellipse(35, 9.5, 3.6, 2.4, 'l');
-  p.rect(38, 8, 2, 2, 'n');
-  p.rect(31, 6, 2, 2, 'e');
-  p.set(32, 6, 'w');
-  p.disc(26.5, 4.5, 2.2, 'b');
-  p.rect(26, 4, 1, 2, 'r');
+  p.line(30, 17, 33, 21, 1.6, 'p', 1.4);
+  head(p, 30, 9, big, false);
+  mottle(p);
   if (look.fluffy) { p.outline('o'); p.fluff('o', 9, 0.5); }
   p.outline('o');
   return p;
+}
+
+/** Cabeza de perfil 3/4 centrada en (cx, cy). */
+function head(p, cx, cy, big, look) {
+  // Orejas redondeadas con el interior rosa (dibujadas antes para que asomen por encima).
+  for (const ex of [cx - 3.5, cx + 2.5]) {
+    p.disc(ex, cy - 4.6, 2 + big * 0.2, 'b');
+    p.set(Math.round(ex), Math.round(cy - 4.6), 'r');
+  }
+  p.ellipse(cx, cy, 5.4 + big * 0.4, 4.9 + big * 0.2, null, (x, y, dx, dy) => (dy < -0.55 ? 'h' : dy > 0.6 ? 'B' : 'b'));
+  p.ellipse(cx + 0.5, cy - 2.4, 4, 1.3, 'l');          // frente clara
+  p.ellipse(cx + 0.8, cy, 4.8, 1.5, 'm');              // antifaz
+  p.rect(Math.round(cx - 2), Math.round(cy - 1), 2, 2, 'e');
+  p.rect(Math.round(cx + 2), Math.round(cy - 1), 2, 2, 'e');
+  if (!look) {
+    p.set(Math.round(cx - 2), Math.round(cy - 1), 'w');
+    p.set(Math.round(cx + 2), Math.round(cy - 1), 'w');
+  }
+  p.ellipse(cx + 2.4, cy + 2.6, 3.3, 1.9, null, (x, y, dx, dy) => (dy > 0.5 ? 'L' : 'l')); // hocico corto
+  p.rect(Math.round(cx + 4.5), Math.round(cy + 1.2), 2, 2, 'n');                          // nariz rosa
+}
+
+/** Pelaje moteado: motas claras y oscuras sueltas en el cuerpo. */
+function mottle(p) {
+  p.map((x, y, c) => {
+    if (c !== 'b') return undefined;
+    // Manchas de 2x2 (no puntos sueltos) para un pelaje moteado suave.
+    const r = hash(Math.floor(x / 2) * 3 + 1, Math.floor(y / 2) * 7 + 2);
+    return r < 0.13 ? 'h' : r > 0.95 ? 'B' : undefined;
+  });
 }
 
 // --------------------------------------------------------------------- vistas frontal y trasera
