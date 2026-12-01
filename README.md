@@ -21,7 +21,7 @@ asset externo.
 
 | Versión | APK | Novedades |
 |---|---|---|
-| **1.2.2** | [`release/huron-ladron-1.2.apk`](release/huron-ladron-1.2.apk) (≈ 390 KB) | Gráficos en alta resolución, niveles 4 y 5, nombres editables y editor de hurones (botón **CREAR** en la selección) |
+| **1.2.3** | [`release/huron-ladron-1.2.apk`](release/huron-ladron-1.2.apk) (≈ 390 KB) | Gráficos en alta resolución, niveles 4 y 5, nombres editables y editor de hurones (botón **CREAR** en la selección) |
 | 0.1 | [`release/huron-ladron.apk`](release/huron-ladron.apk) | Primera versión jugable (3 niveles), se conserva como base |
 
 La 1.2.1 está firmada con una clave distinta a la de la 0.1 y la 1.2.0 (la clave de depuración

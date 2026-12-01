@@ -35,7 +35,6 @@ export function lookFrom(c) {
     body, legs, tail: legs, mask,
     muzzle: m === 'same' ? lighten(body, 0.15) : m,
     eyes: val('eyes', c), nose: val('nose', c), ears: '#f49080',
-    outline: darken(body, 0.8),
     fluffy: val('fur', c) === 'fluffy',
     size: val('size', c),
   };
