@@ -131,6 +131,26 @@ await page.waitForTimeout(600);
 ok((await scene(page)).includes('Pause'), 'táctil: botón de pausa');
 await page.close();
 
+// 2b) Táctil: el editor se abre desde la selección (botón CREAR y flecha > para ver más tarjetas).
+page = await open('', { hasTouch: true, isMobile: true });
+{
+  const LW2 = (await page.evaluate(() => window.__game.scale.width)) / 2;
+  const tap2 = async (gx, gy) => { await page.touchscreen.tap(gx * 2, gy * 2); await page.waitForTimeout(400); };
+  await page.evaluate(() => { localStorage.clear(); const g = window.__game; g.scene.getScenes(true).forEach((s) => g.scene.stop(s.scene.key)); g.scene.start('Select'); });
+  await page.waitForTimeout(1200);
+  const idx0 = await page.evaluate(() => window.__game.scene.getScene('Select').cardIndex);
+  await tap2(LW2 - 8, 100);
+  await tap2(LW2 - 8, 100);
+  const idx1 = await page.evaluate(() => window.__game.scene.getScene('Select').cardIndex);
+  ok(idx1 === idx0 + 2, `táctil: la flecha > desplaza las tarjetas (${idx0} -> ${idx1})`);
+  await shot(page, '10-select-new.png');
+  const b = await page.evaluate(() => { const s = window.__game.scene.getScene('Select'); const x = s.btns[4]; return { x: x.x + x.w / 2, y: x.y + x.h / 2 }; });
+  await tap2(b.x, b.y);
+  await page.waitForTimeout(900);
+  ok((await scene(page)).includes('Editor'), 'táctil: el botón CREAR abre el editor');
+}
+await page.close();
+
 // 3) El bot juega cada nivel acelerado hasta la pantalla de resultados (en pantalla táctil).
 for (const lvl of [1, 2, 3, 4, 5]) {
   page = await open('?bot=1&speed=8', { hasTouch: true, isMobile: true });

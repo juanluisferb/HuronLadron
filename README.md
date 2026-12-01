@@ -21,11 +21,12 @@ asset externo.
 
 | Versión | APK | Novedades |
 |---|---|---|
-| **1.2** | [`release/huron-ladron-1.2.apk`](release/huron-ladron-1.2.apk) (≈ 390 KB) | Gráficos en alta resolución, niveles 4 y 5, nombres editables y editor de hurones |
+| **1.2.1** | [`release/huron-ladron-1.2.apk`](release/huron-ladron-1.2.apk) (≈ 390 KB) | Gráficos en alta resolución, niveles 4 y 5, nombres editables y editor de hurones (botón **CREAR** en la selección) |
 | 0.1 | [`release/huron-ladron.apk`](release/huron-ladron.apk) | Primera versión jugable (3 niveles), se conserva como base |
 
-Ambas están firmadas con la misma clave y la 1.2 tiene un código de versión mayor, así que se instala
-encima de la 0.1 conservando el progreso. Requieren Android 7.0 o superior.
+La 1.2.1 está firmada con una clave distinta a la de la 0.1 y la 1.2.0 (la clave de depuración
+anterior se perdió): para instalarla hay que **desinstalar antes la versión anterior**, lo que borra el
+progreso guardado. Requieren Android 7.0 o superior.
 
 1. Copia el APK al móvil y ábrelo (Android pedirá permitir «instalar apps de origen desconocido»).
 2. O por USB: `adb install -r release/huron-ladron-1.2.apk`

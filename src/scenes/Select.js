@@ -34,9 +34,9 @@ export class Select extends Phaser.Scene {
 
     // Botones bajo las tarjetas.
     const by = 172;
-    const labels = ['JUGAR', 'NOMBRE', 'EDITAR', 'BORRAR'];
-    const bw = 70;
-    const bx0 = Math.round(W / 2 - (bw * 4 + 6 * 3) / 2);
+    const labels = ['JUGAR', 'NOMBRE', 'EDITAR', 'BORRAR', 'CREAR'];
+    const bw = 58;
+    const bx0 = Math.round(W / 2 - (bw * labels.length + 6 * (labels.length - 1)) / 2);
     this.btns = labels.map((l, i) => {
       const x = bx0 + i * (bw + 6);
       const g = this.add.graphics();
@@ -58,6 +58,16 @@ export class Select extends Phaser.Scene {
     });
     this.layoutCards();
     this.focus(this.menu.index);
+    // Las flechas < > también se pueden tocar para ver el resto de tarjetas (p. ej. "CREA TU HURÓN").
+    const scrollTo = (d) => {
+      const i = Math.max(0, Math.min(this.nCards - 1, this.cardIndex + d));
+      if (i === this.cardIndex) return;
+      this.menu.index = i;
+      sound.sfx('move');
+      this.focus(i);
+    };
+    this.add.zone(0, 70, 18, 60).setOrigin(0).setDepth(1001).setInteractive().on('pointerdown', () => scrollTo(-1));
+    this.add.zone(W - 18, 70, 18, 60).setOrigin(0).setDepth(1001).setInteractive().on('pointerdown', () => scrollTo(1));
     this.handleBack = () => { if (this.menu.enabled) this.scene.start('Title'); };
     this.game.events.on('androidBack', this.handleBack);
     this.events.once('shutdown', () => this.game.events.off('androidBack', this.handleBack));
@@ -129,7 +139,8 @@ export class Select extends Phaser.Scene {
         g.lineStyle(2, i < this.nCards ? UI.gold : UI.gray, 1).strokeRect(it.x - 2, it.y - 2, CW + 4, CH + 4);
       }
     });
-    const enabled = [true, !p.isNew, !!p.custom, !!p.custom];
+    const canCreate = save.data.custom.length < MAX_CUSTOM;
+    const enabled = [true, !p.isNew, !!p.custom, !!p.custom, canCreate];
     this.btns.forEach((b, j) => {
       const focused = i === this.nCards + j;
       b.g.clear();
@@ -149,6 +160,11 @@ export class Select extends Phaser.Scene {
 
   button(i) {
     const p = this.current();
+    if (i === 4) {
+      if (save.data.custom.length < MAX_CUSTOM) this.go('Editor', { id: null });
+      else sound.sfx('noPower');
+      return;
+    }
     if (p.isNew) {
       if (i === 0) this.go('Editor', { id: null });
       return;
